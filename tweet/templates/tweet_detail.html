@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Tweet Detail
+{% endblock %}
+
+{% block content %}
+<div class="card mt-4">
+    {% if tweet.photo %}
+        <img src="{{ tweet.photo.url }}" class="card-img-top">
+    {% endif %}
+
+    <div class="card-body">
+        <h4>{{ tweet.user.username }}</h4>
+        <p class="card-text">{{ tweet.text }}</p>
+        <small class="text-muted">
+            Posted on {{ tweet.created_at }}
+        </small>
+
+        {% if tweet.user == user %}
+        <div class="mt-3">
+            <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-primary">Edit</a>
+            <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-danger">Delete</a>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<a href="{% url 'tweet_list' %}" class="btn btn-secondary mt-3">
+    Back to Tweets
+</a>
+
+{% endblock %}

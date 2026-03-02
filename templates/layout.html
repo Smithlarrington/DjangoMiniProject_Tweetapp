@@ -1,0 +1,103 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+    <title>
+        {% block title %}
+        MY_TWEET_PROJECT
+        {% endblock %}
+    </title>
+
+<style>
+        /* This sets the global background color */
+        body {
+            background-color: #fccd30 !important;
+            color: #212529 !important; /* Makes text dark for better readability on yellow */
+            min-height: 100vh;
+        }
+
+        /* The Midnight Navbar (#000608) */
+        .navbar {
+            background-color: #000608 !important; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); /* Adds depth */
+            padding: 0.8rem 1rem;
+        }
+
+        /* Ensuring Navbar Brand and Links are bright white */
+        .navbar-brand, .nav-link {
+            color: #ffffff !important;
+            font-weight: 500;
+        }
+
+        .nav-link:hover {
+            color: #fccd30 !important; /* Highlights yellow on hover */
+        }
+
+        /* Customizing the Search Button for the Midnight background */
+        .btn-outline-success {
+            color: #fccd30 !important;
+            border-color: #fccd30 !important;
+        }
+
+        .btn-outline-success:hover {
+            background-color: #fccd30 !important;
+            color: #000608 !important;
+            border-color: #fccd30 !important;
+        }
+
+        .text-muted {
+            color: #495057 !important; /* Darkens muted text for yellow background */
+        }
+</style>
+
+</head>
+<body >
+    <nav class="navbar navbar-expand-lg bg-body-tertiary">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">TweetBar</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav">
+        <li class="nav-item">
+          <a class="nav-link active" aria-current="page" href="#">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Features</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#">Pricing</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link disabled" aria-disabled="true">Disabled</a>
+        </li>
+      </ul>
+      <form class="d-flex" role="search" method="GET" action="{% url 'tweet_list' %}">
+  <input class="form-control me-2" type="search" name="search_query"
+         placeholder="Search by keywords..." aria-label="Search">
+  <button class="btn btn-outline-success" type="submit">Search</button>
+</form>
+      <a href="{% url 'tweet_list'%}" class="btn btn-primary mx-2">Tweet Home</a>
+      {% if user.is_authenticated %}
+      <form method="POST" action="{%url 'logout' %}">
+        {% csrf_token %}
+        <button class="btn btn-danger" type="submit">Logout</button>
+      </form>
+      {% else%}
+      <a href="{% url 'register'%}" class="btn btn-primary mx-2">Register</a>
+      <a href="{% url 'login'%}" class="btn btn-success mx-2">Login</a>
+      {% endif %}
+    </div>
+  </div>
+</nav>
+    <div class="container">
+        {% block content %}
+        {% endblock %}
+    </div>
+</body>
+</html>

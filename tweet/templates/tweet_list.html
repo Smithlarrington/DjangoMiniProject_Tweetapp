@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}
+mytweetapp
+{% endblock %}
+
+{% block content %}
+
+<style>
+    /* Specific styling for the Tweet Cards */
+    .card {
+        background-color: #fff9f0 !important;
+        color: #212529 !important; 
+        border: none;
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        border-radius: 12px;
+        transition: transform 0.2s;
+        margin-bottom: 20px; /* Space between rows */
+    }
+
+    .card:hover {
+        transform: translateY(-5px); 
+    }
+
+    .card-title {
+        color: #0d6efd; 
+        font-weight: bold;
+    }
+    
+    .header-section {
+        border-bottom: 2px solid rgba(0,0,0,0.05);
+        padding-bottom: 20px;
+        margin-bottom: 30px;
+    }
+</style>
+
+<div class="header-section text-center">
+    <h1 class="mt-4 fw-bold">WELCOME TO SMITS TWEET APP</h1>
+    
+    <div class="mt-2">
+        {% if query %}
+            <h3 class="mb-0">Results for "{{ query }}"</h3>
+            <span class="badge bg-dark rounded-pill">Found {{ results_count }} tweet{{ results_count|pluralize }}</span>
+        {% else %}
+            <h3 class="mb-0">All Tweets</h3>
+            <span class="badge bg-dark rounded-pill">Total: {{ results_count }}</span>
+        {% endif %}
+    </div>
+
+    <div class="mt-3">
+        <a class="btn btn-primary shadow-sm" href="{% url 'tweet_create'%}">
+            <i class="bi bi-plus-lg"></i> Create a tweet 
+        </a>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for tweet in tweets %}
+        <div class="col d-flex justify-content-center">
+            <div class="card shadow-sm h-100" style="width: 100%; max-width: 18rem;">
+                {% if tweet.photo %}
+                    <img src="{{tweet.photo.url}}" class="card-img-top" alt="tweet image" style="height: 200px; object-fit: cover; border-top-left-radius: 12px; border-top-right-radius: 12px;">
+                {% endif %}
+                <div class="card-body d-flex flex-column">
+                    <h5 class="card-title">@{{tweet.user.username}}</h5>
+                    <p class="card-text">{{tweet.text}}</p>
+                    
+                    <div class="mt-auto">
+                        {% if tweet.user == user %}
+                            <hr>
+                            <div class="d-flex gap-2">
+                                <a href="{% url 'tweet_edit' tweet.id %}" class="btn btn-outline-primary btn-sm flex-grow-1">Edit</a>
+                                <a href="{% url 'tweet_delete' tweet.id %}" class="btn btn-outline-danger btn-sm flex-grow-1">Delete</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div> 
+        </div>
+        {% empty %}
+        <div class="col-12 text-center mt-5">
+            <div class="alert alert-light border-0 shadow-sm">
+                No tweets found matching your search. Try different keywords!
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}
